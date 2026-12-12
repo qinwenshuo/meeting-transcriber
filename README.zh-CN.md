@@ -82,3 +82,7 @@ cd meeting-transcriber
 - **打不开：** 重新运行 `./setup.sh`，再看 `~/.meeting-transcriber/app.log`。
 - **被 macOS 拦截：** 下载 ZIP 时可能出现，因为 app 没有签名。请按上面的方法用 `git clone` 安装。
 - **卸载：** 删除这个文件夹和 `~/.meeting-transcriber`。文字稿仍在 `~/Meeting Transcripts`。
+
+## 许可证
+
+[MIT](LICENSE)。模型是另外下载的，各自有自己的许可证。

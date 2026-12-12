@@ -93,3 +93,7 @@ Everything is saved in the `Meeting Transcripts` folder in your home folder.
 | `worker.py` | Runs each heavy step in its own process; in one process the libraries crash each other |
 | `i18n.py` | Chooses English or Chinese |
 | `setup.sh`, `download_models.py` | Installation |
+
+## License
+
+[MIT](LICENSE). The models are downloaded separately and have their own licenses.
