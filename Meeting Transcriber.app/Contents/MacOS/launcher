@@ -1,0 +1,12 @@
+#!/bin/bash
+# Runs app.py (next to this .app) in its own window.
+PROJECT="$(cd "$(dirname "$0")/../../.." && pwd)"
+DATA="$HOME/.meeting-transcriber"
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+export GRADIO_ANALYTICS_ENABLED=False PYTHONDONTWRITEBYTECODE=1
+case "$(defaults read -g AppleLanguages 2>/dev/null | sed -n 2p)" in *zh*) ZH=1 ;; *) ZH= ;; esac
+fail() { [ -n "$ZH" ] && shift; osascript -e "display alert \"Meeting Transcriber\" message \"$1\""; exit 1; }
+[ -f "$PROJECT/app.py" ] || fail "Can't find app.py. Keep this app inside its project folder (you can drag it to the Dock)." "找不到 app.py。请把这个 app 留在项目文件夹里（可以拖到 Dock）。"
+[ -x "$DATA/venv/bin/python" ] || fail "Not installed yet. Run setup.sh in the project folder first." "还没有安装运行环境，请先运行项目里的 setup.sh。"
+cd "$PROJECT" || exit 1
+exec "$DATA/venv/bin/python" app.py > "$DATA/app.log" 2>&1
